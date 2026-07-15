@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Colección - Aluna Boutique</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        .products-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 60px 30px;
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: 300;
+            text-align: center;
+            margin-bottom: 50px;
+            letter-spacing: 1px;
+            color: #333;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .product {
+            background: white;
+            border-radius: 2px;
+            overflow: visible;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            position: relative;
+            width: 400px;
+            right: 180px;
+            object-fit: cover;
+        }
+
+        .product:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 556px;
+            background: #e8dcc8;
+            display: flex;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .product:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: #c9a96e;
+            color: white;
+            padding: 8px 15px;
+            font-size: 12px;
+            font-weight: 600;
+            z-index: 5;
+            border-radius: 2px;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-category {
+            font-size: 11px;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 8px;
+        }
+
+        .product h3 {
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 10px;
+            color: #333;
+            line-height: 1.4;
+        }
+
+        .product-price-container {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .product-price {
+            font-size: 17px;
+            color: #c9a96e;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .product-price-original {
+            font-size: 17px;
+            color: #999;
+            text-decoration: line-through;
+            font-weight: 400;
+            line-height: 1;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .btn-add-cart {
+            flex: 1;
+            padding: 12px;
+            background-color: #333;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: background-color 0.3s;
+            text-transform: uppercase;
+        }
+
+        .btn-add-cart:hover {
+            background-color: #c9a96e;
+        }
+
+        .btn-wishlist-action {
+            padding: 12px;
+            width: 45px;
+            height: 45px;
+            background-color: transparent;
+            border: 2px solid #ddd;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+        }
+
+        .btn-wishlist-action:hover {
+            border-color: #c9a96e;
+            color: #c9a96e;
+            background-color: #faf8f5;
+        }
+
+        .btn-wishlist-action.active {
+            color: #c9a96e;
+            border-color: #c9a96e;
+        }
+        /* ===== BANDA DE ANUNCIOS ===== */
+        .announcement-bar {
+            background-color: #000;
+            color: #fff;
+            overflow: hidden;
+            position: relative;
+            height: 40px;
+            display: flex;
+            align-items: center;
+        }
+
+        .announcement-content {
+            display: flex;
+            gap: 80px;
+            animation: scroll-announcement 30s linear infinite;
+            white-space: nowrap;
+        }
+
+        .announcement-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            padding: 0 20px;
+        }
+
+        .announcement-item i {
+            color: #c9a96e;
+            font-size: 16px;
+        }
+
+        @keyframes scroll-announcement {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* Duplicar contenido para loop infinito */
+        .announcement-content::after {
+            content: attr(data-content);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .product-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 25px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .products-container {
+                padding: 40px 15px;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+
+            .product-image {
+                height: 350px;
+            }
+
+            .section-title {
+                font-size: 24px;
+                margin-bottom: 30px;
+            }
+            .announcement-bar {
+                height: 35px;
+            }
+            .announcement-item {
+                font-size: 11px;
+                gap: 8px;
+                padding: 0 15px;
+            }
+            
+            .announcement-item i {
+                font-size: 14px;
+            }
+            
+            .announcement-content {
+                gap: 50px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+
+            .product-image {
+                height: 250px;
+            }
+
+            .product-info {
+                padding: 15px;
+            }
+
+            .product h3 {
+                font-size: 14px;
+            }
+
+            .product-price {
+                font-size: 16px;
+            }
+            .announcement-bar {
+                height: 32px;
+            }
+            
+            .announcement-item {
+                font-size: 10px;
+                gap: 6px;
+                padding: 0 10px;
+            }
+            
+            .announcement-content {
+                gap: 40px;
+                animation: scroll-announcement 25s linear infinite;
+            }
+        }
+    </style>
+</head>
+<body>
+        <!-- Banda de Anuncios -->
+    <div class="announcement-bar">
+        <div class="announcement-content">
+            <!-- Primera copia -->
+            <span class="announcement-item">
+                <i class="fas fa-shipping-fast"></i>
+                ENVÍO GRATIS Por compras iguales o superiores a $250.000
+            </span>
+            <span class="announcement-item">
+                <i class="fas fa-tags"></i>
+                HASTA 50% DE DESCUENTO en productos seleccionados
+            </span>
+            <span class="announcement-item">
+                <i class="fas fa-credit-card"></i>
+                PAGA HASTA EN 3 CUOTAS SIN INTERÉS
+            </span>
+            <span class="announcement-item">
+                <i class="fas fa-undo"></i>
+                CAMBIOS Y DEVOLUCIONES GRATIS hasta 30 días
+            </span>
+            <!-- Segunda copia para loop continuo -->
+            <span class="announcement-item">
+                <i class="fas fa-shipping-fast"></i>
+                ENVÍO GRATIS Por compras iguales o superiores a $250.000
+            </span>
+            <span class="announcement-item">
+                <i class="fas fa-tags"></i>
+                HASTA 50% DE DESCUENTO en productos seleccionados
+            </span>
+            <span class="announcement-item">
+                <i class="fas fa-credit-card"></i>
+                PAGA HASTA EN 3 CUOTAS SIN INTERÉS
+            </span>
+            <span class="announcement-item">
+                <i class="fas fa-undo"></i>
+                CAMBIOS Y DEVOLUCIONES GRATIS hasta 30 días
+            </span>
+        </div>
+    </div>
+    <!-- Header -->
+    <header>
+        <div class="header-top">
+            <div class="logo">
+                <a href="../index.html">
+                    <img src="../Logo - copia.png" alt="Logo" class="logo-img">
+                </a>
+            </div>
+            
+            <nav class="nav-desktop" id="navMenu">
+                <li class="has-megamenu">
+                    <a href="../index.html#NUEVO">NUEVO</a>
+                    <div class="megamenu">
+                        <div class="megamenu-content">
+                            <div class="megamenu-item">
+                                <a href="#">
+                                    <div class="megamenu-image" style="background-image: url('../img-MegaMenú/-nuevo.vestidos.png');">
+                                        <div class="megamenu-overlay">
+                                            <p>Ver colección</p>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="megamenu-item">
+                                <a href="#">
+                                    <div class="megamenu-image" style="background-image: url('../img-MegaMenú/-nuevo.short.png');">
+                                        <div class="megamenu-overlay">
+                                            <p>Ver colección</p>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="megamenu-item">
+                                <a href="#">
+                                    <div class="megamenu-image" style="background-image: url('../img-MegaMenú/-nuevo.blusa.png');">
+                                        <div class="megamenu-overlay">
+                                            <p>Ver colección</p>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li class="has-megamenu">
+                    <a href="coleccion.html">ROPA</a>
+                    <div class="megamenu">
+                        <div class="megamenu-content">
+                            <div class="megamenu-item">
+                                <a href="#">
+                                    <div class="megamenu-image" style="background-image: url('../img-MegaMenú/-ropa.camisa.png');">
+                                        <div class="megamenu-overlay">
+                                            <p>Ver colección</p>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="megamenu-item">
+                                <a href="#">
+                                    <div class="megamenu-image" style="background-image: url('../img-MegaMenú/-ropa.conjuntos.png');">
+                                        <div class="megamenu-overlay">
+                                            <p>Ver colección</p>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="megamenu-item">
+                                <a href="#">
+                                    <div class="megamenu-image" style="background-image: url('../img-MegaMenú/-ropa.blusa.png');">
+                                        <div class="megamenu-overlay">
+                                            <p>Ver colección</p>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li class="has-megamenu">
+                    <a href="../index.html#JEANS">JEANS</a>
+                    <div class="megamenu">
+                        <div class="megamenu-content">
+                            <div class="megamenu-item">
+                                <a href="#">
+                                    <div class="megamenu-image" style="background-image: url('../img-MegaMenú/-jean.flare.png');">
+                                        <div class="megamenu-overlay">
+                                            <p>Ver colección</p>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="megamenu-item">
+                                <a href="#">
+                                    <div class="megamenu-image" style="background-image: url('../img-MegaMenú/-jean.boyfriend.png');">
+                                        <div class="megamenu-overlay">
+                                            <p>Ver colección</p>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="megamenu-item">
+                                <a href="#">
+                                    <div class="megamenu-image" style="background-image: url('../img-MegaMenú/-jean.skinny.png');">
+                                        <div class="megamenu-overlay">
+                                            <p>Ver colección</p>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li class="has-megamenu">
+                    <a href="../index.html#ZAPATOS">ZAPATOS</a>
+                    <div class="megamenu">
+                        <div class="megamenu-content">
+                            <div class="megamenu-item">
+                                <a href="#">
+                                    <div class="megamenu-image" style="background-image: url('../img-MegaMenú/-zapato.cerrado.png');">
+                                        <div class="megamenu-overlay">
+                                            <p>Ver colección</p>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="megamenu-item">
+                                <a href="#">
+                                    <div class="megamenu-image" style="background-image: url('../img-MegaMenú/-zapato.sandalias.png');">
+                                        <div class="megamenu-overlay">
+                                            <p>Ver colección</p>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="megamenu-item">
+                                <a href="#">
+                                    <div class="megamenu-image" style="background-image: url('../img-MegaMenú/-zapato.tennis.png');">
+                                        <div class="megamenu-overlay">
+                                            <p>Ver colección</p>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li class="has-megamenu">
+                    <a href="../index.html#COMPLE">COMPLEMENTOS</a>
+                    <div class="megamenu">
+                        <div class="megamenu-content">
+                            <div class="megamenu-item">
+                                <a href="#">
+                                    <div class="megamenu-image" style="background-image: url('../img-MegaMenú/-comple.bolso.png');">
+                                        <div class="megamenu-overlay">
+                                            <p>Ver colección</p>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="megamenu-item">
+                                <a href="#">
+                                    <div class="megamenu-image" style="background-image: url('../img-MegaMenú/-comple.acceso.png');">
+                                        <div class="megamenu-overlay">
+                                            <p>Ver colección</p>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="megamenu-item">
+                                <a href="#">
+                                    <div class="megamenu-image" style="background-image: url('../img-MegaMenú/-comple.joya.png');">
+                                        <div class="megamenu-overlay">
+                                            <p>Ver colección</p>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li><a href="../index.html#DEPOR">ROPA DEPORTIVA</a></li>
+            </nav>
+
+            <div class="header-icons">
+                <a href="#" class="icon-link"><i class="fas fa-search"></i></a>
+                <a href="#" class="icon-link"><i class="fas fa-heart"></i></a>
+                <a href="../Login/login.html" class="icon-link"><i class="fas fa-user"></i></a>
+                <a href="#" class="icon-link" id="cartIcon">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </a>
+                <div class="menu-toggle" id="menuToggle">   
+                    <span></span>
+                    <span></span>
+                    <span></span>                 
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Productos -->
+    <main class="products-container">
+        <h2 class="section-title">GOLDEN COAST COLLECTION</h2>
+        
+        <div class="product-grid">
+            
+            <!-- Producto 1 -->
+                <div class="product">
+                    <div class="product-image"> 
+                        <img src="img-coleccion/blusa_camisera.png" alt="Blusa camisera manga larga" class="img-main"> 
+                        <img src="img-coleccion/blusa_camisera(part2).png" alt="Blusa camisera manga larga" class="img-hover">                                   
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">NUEVO</div>
+                        <h3>Blusa camisera manga larga</h3>
+                        <div class="product-price-container">
+                            <span class="product-price">$259.990</span>
+                            
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn-add-cart" onclick="addToCart('Blusa camisera manga larga', 259990, '../Img/img-grid1.png')">Agregar</button>
+                            <button class="btn-wishlist-action" onclick="toggleWishlist(this)">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Producto 2 -->
+                <div class="product">
+                    <div class="product-image">
+                        <img src="img-coleccion/blusa_manga.png" alt="Blusa camisera manga sisa con charretera" class="img-main">
+                        <img src="img-coleccion/blusa_manga(parte2).png" alt="Blusa camisera manga sisa con charretera" class="img-hover">
+                        <div class="product-badge">Nuevo</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">ELEGANTE</div>
+                        <h3>Blusa camisera manga sisa con charretera</h3>
+                        <div class="product-price">$239.990</div>
+                        <div class="product-actions">
+                            <button class="btn-add-cart" onclick="addToCart('Blusa camisera manga sisa con charretera', 239990, 'img-coleccion/blusa_manga.png')">Agregar</button>
+                            <button class="btn-wishlist-action" onclick="toggleWishlist(this)">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Producto 3 -->
+                <div class="product">
+                    <div class="product-image">
+                        <img src="img-coleccion/jean_palazo.png" alt="Jean palazo tiro alto charretera" class="img-main">
+                        <img src="img-coleccion/jean_palazo.png" alt="Jean palazo tiro alto charretera" class="img-hover">
+                        <div class="product-badge">-32%</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">NUEVO</div>
+                        <h3>Jean palazo tiro alto charretera</h3>
+                        <div class="product-price-container">
+                            <span class="product-price">$189.990</span>
+                            <span class="product-price-original">$298.900</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn-add-cart" onclick="addToCart('Jean palazo tiro alto charretera', 189990, 'img-coleccion/jean_palazo.png')">Agregar</button>
+                            <button class="btn-wishlist-action" onclick="toggleWishlist(this)">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Producto 4 -->
+                <div class="product">
+                    <div class="product-image">
+                        <img src="img-coleccion/Pantalon-blanco.png" alt="Pantalon palazo tiro alto con tira doble" class="img-main">
+                        <img src="img-coleccion/Pantalon-blanco(parte2).png" alt="Pantalon palazo tiro alto con tira doble" class="img-hover">
+                        <div class="product-badge">-36%</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">NUEVO</div>
+                        <h3>Pantalon palazo tiro alto con tira doble</h3>
+                        <div class="product-price-container">
+                            <span class="product-price">$189.990</span>
+                            <span class="product-price-original">$279.900</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn-add-cart" onclick="addToCart('Pantalon palazo tiro alto con tira doble', 189990, 'img-coleccion/Pantalon-blanco.png')">Agregar</button>
+                            <button class="btn-wishlist-action" onclick="toggleWishlist(this)">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Producto 5 -->
+                <div class="product">
+                    <div class="product-image"> 
+                        <img src="img-coleccion/Short_tiro_alto.png" alt="Short tiro alto" class="img-main">
+                        <img src="img-coleccion/Short_tiro_alto(part2).png" alt="Short tiro alto" class="img-hover">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">NUEVO</div>
+                        <h3>Short tiro alto</h3>
+                        <div class="product-price">$239.900</div>
+                        <div class="product-actions">
+                            <button class="btn-add-cart" onclick="addToCart('Short tiro alto', 239900, 'img-coleccion/Short_tiro_alto.png')">Agregar</button>
+                            <button class="btn-wishlist-action" onclick="toggleWishlist(this)">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Producto 6 -->
+                <div class="product">
+                    <div class="product-image">
+                        <img src="img-coleccion/pantalon_tiro_alto.png" alt="Pantalon tiro alto bota ancha" class="img-main">
+                        <img src="img-coleccion/pantalon_tiro_alto(parte2).png" alt="Pantalon tiro alto bota ancha" class="img-hover">
+                        <div class="product-badge">-27%</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">ELEGANTE</div>
+                        <h3>Pantalon tiro alto bota ancha</h3>
+                        <div class="product-price-container">
+                            <span class="product-price">$189.900</span>
+                            <span class="product-price-original">$259.900</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn-add-cart" onclick="addToCart('Pantalon tiro alto bota ancha', 189900, 'img-coleccion/pantalon_tiro_alto.png')">Agregar</button>
+                            <button class="btn-wishlist-action" onclick="toggleWishlist(this)">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Producto 7 -->
+                <div class="product">
+                    <div class="product-image">
+                        <img src="img-coleccion/blusa_sisa.png" alt="Blusa manga sisa frente cruzado" class="img-main">
+                        <img src="img-coleccion/blusa_sisa(parte2).png" alt="Blusa manga sisa frente cruzado" class="img-hover">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">BÁSICO</div>
+                        <h3>Blusa manga sisa frente cruzado</h3>
+                        <div class="product-price">$189.900</div>
+                        <div class="product-actions">
+                            <button class="btn-add-cart" onclick="addToCart('Blusa manga sisa frente cruzado', 189900, 'img-coleccion/blusa_sisa.png')">Agregar</button>
+                            <button class="btn-wishlist-action" onclick="toggleWishlist(this)">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Producto 8 -->
+                <div class="product">
+                    <div class="product-image">
+                        <img src="img-coleccion/correa.png" alt="Correa organica hebilla texturada" class="img-main">
+                        <img src="img-coleccion/correa.2.png" alt="Correa organica hebilla texturada" class="img-hover">
+                        
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">BÁSICO</div>
+                        <h3>Correa organica hebilla texturada</h3>
+                        <div class="product-price">$89.900</div>
+                        <div class="product-actions">
+                            <button class="btn-add-cart" onclick="addToCart('Correa organica hebilla texturada', 89900, 'img-coleccion/correa.png')">Agregar</button>
+                            <button class="btn-wishlist-action" onclick="toggleWishlist(this)">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            
+            
+        </div>
+    </main>
+
+    <!-- Carrito Sidebar -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2>
+                <i class="fas fa-shopping-bag"></i>
+                Mi Carrito
+            </h2>
+            <button class="close-cart" id="closeCart">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <div class="cart-content" id="cartContent">
+            <!-- Los productos se cargarán aquí dinámicamente -->
+        </div>
+
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Subtotal:</span>
+                <span class="precio-total" id="totalPrice">$0</span>
+            </div>
+            <button class="btn-checkout">
+                <i class="fas fa-lock"></i>
+                Proceder al Pago
+            </button>
+            <button class="btn-continue" id="continueShopping">
+                Continuar Comprando
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 ALUNA. Todos los derechos reservados. | Moda con Estilo</p>
+        </div>
+    </footer>
+
+    <!-- Script -->
+    <script src="../script.js"></script>
+    <script>
+        // Función para toggle wishlist
+        function toggleWishlist(button) {
+            button.classList.toggle('active');
+            
+            // Animación
+            button.style.transform = 'scale(1.2)';
+            setTimeout(() => {
+                button.style.transform = 'scale(1)';
+            }, 200);
+            
+            // Notificación
+            const isActive = button.classList.contains('active');
+            showNotification(isActive ? 'Agregado a favoritos' : 'Eliminado de favoritos');
+        }
+    </script>
+</body>
+</html>
